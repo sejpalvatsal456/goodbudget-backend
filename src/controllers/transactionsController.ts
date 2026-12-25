@@ -272,7 +272,7 @@ export const issueTransactionController = async (req: Request, res: Response) =>
     );
 
     await client.query("COMMIT");
-    return res.status(201).json({ msg: "ok", result: rows[0] });
+    return res.status(201).json({ msg: "ok", result: result.rows[0] });
   } catch (error: unknown) {
     await client.query("ROLLBACK").catch(() => {});
     console.error(error);
